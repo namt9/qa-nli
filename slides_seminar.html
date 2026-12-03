@@ -42,6 +42,14 @@ x-shape[kind=ellipse]{border-radius:50%}
 <div id="stage">
 <section id="cover" style="background:#16202c;color:#f3f1ea;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;justify-content:center">
 <h1 style="font-size:104px;font-weight:700;line-height:1.08;width:1500px">Kiểm chứng câu trả lời QA bằng NLI</h1>
+<div style="margin-top:72px;padding-top:40px;border-top:2px solid #33404f;width:900px;display:flex;flex-direction:column;gap:14px">
+<p style="font-size:24px;font-weight:600;letter-spacing:2px;color:#7fb3f0">THÀNH VIÊN NHÓM</p>
+<table style="font-size:34px;color:#f3f1ea;align-self:flex-start">
+<tr><td style="padding:8px 40px 8px 0;color:#a9b0bb;font-variant-numeric:tabular-nums">250101046</td><td style="padding:8px 0;font-weight:500">Trịnh Tuấn Nam</td></tr>
+<tr><td style="padding:8px 40px 8px 0;color:#a9b0bb;font-variant-numeric:tabular-nums">250101015</td><td style="padding:8px 0;font-weight:500">Nguyễn Dương Hải</td></tr>
+<tr><td style="padding:8px 40px 8px 0;color:#a9b0bb;font-variant-numeric:tabular-nums">250101069</td><td style="padding:8px 0;font-weight:500">Cao Đức Trí</td></tr>
+</table>
+</div>
 <aside>Giới thiệu nhóm và đề tài. Thông điệp cả buổi: khó khăn nằm ở dữ liệu — câu không đáp án của SQuAD 2.0 được cài bẫy — và NLI giúp được khi kết hợp với reader.</aside>
 </section>
 <section id="motivation" data-transition="fade" style="background:#f6f5f1;color:#1c2128;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:128px;display:flex;flex-direction:column;gap:48px">
@@ -320,7 +328,7 @@ x-shape[kind=ellipse]{border-radius:50%}
 <div style="display:flex;gap:96px;align-items:flex-end">
 <div style="display:flex;flex-direction:column;gap:16px">
 <p style="font-size:240px;font-weight:700;line-height:1;color:#f3a37f">67%</p>
-<p style="font-size:36px;line-height:1.35;width:720px">câu không đáp án có top-1 của reader <b>trùng đáp án mồi</b> (3 004 / 4 469)</p>
+<p style="font-size:36px;line-height:1.35;width:720px">câu không đáp án có top-1 của reader <b>trùng đáp án mồi</b> (3 004 / 4 469 câu không ĐA của tập test)</p>
 </div>
 <div style="display:flex;flex-direction:column;gap:16px">
 <p style="font-size:240px;font-weight:700;line-height:1;color:#7fb3f0">82%</p>
@@ -379,7 +387,7 @@ x-shape[kind=ellipse]{border-radius:50%}
 </section>
 <section id="types-all" data-transition="fade" style="background:#f6f5f1;color:#1c2128;font-family:'Be Vietnam Pro', Arial, sans-serif;padding:128px 128px 160px;display:flex;flex-direction:column;gap:40px">
 <p style="font-size:24px;font-weight:600;letter-spacing:2px;color:#1f63b5">PHẦN I · DỮ LIỆU</p>
-<h2 style="font-size:64px;font-weight:600;line-height:1.1">Trên toàn bộ 4 469 câu: loại “khác” khó nhất</h2>
+<h2 style="font-size:64px;font-weight:600;line-height:1.1">Trên 4 469 câu không đáp án của tập test: loại “khác” khó nhất</h2>
 <table style="width:1664px;font-size:28px">
 <tr><th style="text-align:left;padding:12px 20px;border-bottom:2px solid #1c2128">Loại (gán bằng luật)</th><th style="text-align:right;padding:12px 20px;border-bottom:2px solid #1c2128">n</th><th style="text-align:right;padding:12px 20px;border-bottom:2px solid #1c2128">% câu không ĐA</th><th style="text-align:right;padding:12px 20px;border-bottom:2px solid #1c2128">P_entail TB</th><th style="text-align:right;padding:12px 20px;border-bottom:2px solid #1c2128">B2 trả lời</th><th style="text-align:right;padding:12px 20px;border-bottom:2px solid #1c2128">C trả lời</th></tr>
 <tr><td style="padding:12px 20px;border-bottom:1px solid #e2e0d8">ANT · có từ trái nghĩa</td><td style="text-align:right;padding:12px 20px;border-bottom:1px solid #e2e0d8">131</td><td style="text-align:right;padding:12px 20px;border-bottom:1px solid #e2e0d8">2.9%</td><td style="text-align:right;padding:12px 20px;border-bottom:1px solid #e2e0d8">0.05</td><td style="text-align:right;padding:12px 20px;border-bottom:1px solid #e2e0d8">3.1%</td><td style="text-align:right;padding:12px 20px;border-bottom:1px solid #e2e0d8"><b>0.0%</b></td></tr>
