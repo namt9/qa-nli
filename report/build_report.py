@@ -239,7 +239,7 @@ for i, (a, b) in enumerate([("MSHV", "Họ và tên"), ("250101046", "Trịnh Tu
         r = c.paragraphs[0].add_run(v)
         r.bold = i == 0
 doc.add_paragraph()
-P("Giảng viên hướng dẫn: ……………………………………", WD_ALIGN_PARAGRAPH.CENTER)
+P("Giảng viên hướng dẫn: TS. Nguyễn Trọng Chỉnh", WD_ALIGN_PARAGRAPH.CENTER)
 for _ in range(4):
     doc.add_paragraph()
 P("Tháng 11 năm 2026", WD_ALIGN_PARAGRAPH.CENTER)
