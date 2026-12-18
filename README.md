@@ -58,11 +58,11 @@ Có bootstrap 95% CI cho AURC, và paired bootstrap cho hiệu AURC so với B1/
 ```
 qaverify/
   data.py         tải SQuAD 2.0, lấy mẫu, chia calib/test, jsonl
-  reader.py       reader trích xuất, trả về top-k ứng viên       (thành viên A)
-  hypothesis.py   concat / template / LLM viết lại              (thành viên A)
-  verifier.py     NLI verifier, chia premise                     (thành viên B)
-  methods.py      B1, B2, V, R, C, RC                                (thành viên B)
-  metrics.py      EM/F1, risk-coverage, AURC, AUROC, bootstrap   (cả hai)
+  reader.py       reader trích xuất, trả về top-k ứng viên
+  hypothesis.py   concat / template / LLM viết lại
+  verifier.py     NLI verifier, chia premise
+  methods.py      B1, B2, V, R, C, RC
+  metrics.py      EM/F1, risk-coverage, AURC, AUROC, bootstrap
 scripts/
   run_reader.py   bước 1: tạo runs/<run>/preds.jsonl (--dataset squad_v2_dev | addsent | addsent_orig | mrqa:<Tên>)
   finetune_verifier.py  bước 2b: tinh chỉnh verifier trên 60k cặp QA→NLI từ SQuAD 2.0 train -> runs/models/nli-base-qa,
@@ -95,9 +95,7 @@ slides_src/       mã nguồn slide seminar: project/deck.json (thứ tự), pro
 ## Chạy trên Colab (GPU T4)
 
 **Cách nhanh nhất:** tải `doan.zip` vào `MyDrive/nlp_doan/`, mở `run_pipeline.ipynb` trên Colab, chọn T4 GPU,
-đặt `ROLE` rồi Run all. Mặc định notebook chạy toàn bộ SQuAD 2.0 dev (`N = 11873`, run `squad11k`); đặt `N = 2000` để chạy bản thử.
-Chạy song song hai tài khoản: thư mục `nlp_doan/` chia sẻ quyền Editor và được thêm shortcut vào My Drive của người kia;
-người A đặt `ROLE = "A"` (reader, nli-xs, nli-base), người B đặt `ROLE = "B"` (đợi `preds.jsonl`, chạy nli-large).
+giữ `ROLE = "all"` rồi Run all. Mặc định notebook chạy toàn bộ SQuAD 2.0 dev (`N = 11873`, run `squad11k`); đặt `N = 2000` để chạy bản thử.
 Phần tổng hợp chỉ chạy khi đủ cả 3 verifier. Kết quả được lưu trong `MyDrive/nlp_doan/runs/`. Nếu Colab bị ngắt thì Run all lại,
 các bước đã xong sẽ tự bỏ qua.
 
@@ -115,36 +113,14 @@ Nếu muốn chạy bằng lệnh:
 
 Muốn có thêm hypothesis viết lại bằng LLM thì thêm `--llm Qwen/Qwen2.5-1.5B-Instruct` vào `run_reader.py`
 (bước verify khi đó dùng `--hyps concat,template,llm`).
-Nên lưu thư mục `runs/` lên Google Drive chung để cả hai thành viên dùng chung kết quả.
+Nên lưu thư mục `runs/` lên Google Drive chung để cả nhóm dùng chung kết quả.
 
 Chạy thử nhanh trên CPU: `--n 200` ở bước 1, `--limit 50` ở bước 2.
 
-## Phân công
+## Định dạng dữ liệu
 
-| | A: phía QA | B: phía NLI |
-|---|---|---|
-| Code | `reader.py`, `hypothesis.py` (+ LLM), đánh giá ngoài miền | `verifier.py`, `methods.py`, tinh chỉnh QA→NLI |
-| Câu hỏi nghiên cứu | RQ1, ngoài miền | RQ2, RQ3, tinh chỉnh |
-| Cùng làm | `metrics.py`, `analyze.py`, phân tích lỗi, slide, báo cáo | |
-
-Giao ước dữ liệu: `preds.jsonl` (do A tạo) có `id, question, context, answers, split, candidates[{text, prob, logit}],
-null_logit, null_prob, hyp{concat, template, llm?}`. B đọc file này và tạo `scores/<verifier>.jsonl` gồm `{id, nli: {"verifier|hyp|chunk": [[ent, con] cho từng ứng viên]}}`.
-
-## Lịch (seminar dời từ 7/11 sang **21/11**)
-
-| Ngày | A | B | Cùng làm |
-|---|---|---|---|
-| 26/10 | | | Họp phân vai, tạo repo và Drive |
-| 27–28/10 | Chạy `run_reader` 2000 câu, đọc Chen 2021, Kamath 2020 | Chạy `run_verify` nli-xs, nli-base, đọc SummaC, AlignScore | |
-| 29–30/10 | Thêm hypothesis bằng LLM | Chạy nli-large | Chạy `analyze` lần đầu |
-| 31/10–1/11 | Xem lỗi template và LLM | Xem λ, combo | **Chốt số liệu seminar** |
-| 2–3/11 | Slide: bài toán, pipeline | Slide: công trình liên quan, kết quả | Chọn 3 ví dụ lỗi |
-| 4–6/11 | | | Tập 2 lần, chuẩn bị câu hỏi |
-| 7–12/11 | Đánh giá ngoài miền: AddSent, NQ, NewsQA | Tinh chỉnh nli-base-qa, qa2, qa3, nli-large-qa; 3 seed | Phân tích lỗi, Learn-then-Test |
-| 13–20/11 | | | Cập nhật slide (49 slide, bản HTML/PDF), tập, chuẩn bị câu hỏi |
-| **21/11** | | | **Seminar** |
-| Sau seminar | | | Demo, báo cáo |
-| Hướng phát triển | RAG trên NQ-open (BM25 + dense, LLM reader) | Bộ kết hợp C thích ứng miền, bảo đảm rủi ro khi dữ liệu dịch chuyển | |
+`preds.jsonl` (bước 1) có `id, question, context, answers, split, candidates[{text, prob, logit}],
+null_logit, null_prob, hyp{concat, template, llm?}`. Bước 2 đọc file này và tạo `scores/<verifier>.jsonl` gồm `{id, nli: {"verifier|hyp|chunk": [[ent, con] cho từng ứng viên]}}`.
 
 ## Tài liệu tham khảo chính
 
